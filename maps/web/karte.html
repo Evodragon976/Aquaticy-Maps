@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Aquaticy Maps</title>
+<script src="/farbe.js"></script>
+<link rel="stylesheet" href="/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/karte.js"></script>
+</head>
+<body class="eingebettet">
+<svg class="vorrat" aria-hidden="true">
+<symbol id="i-bau" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol>
+<symbol id="i-halt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 12h9"/></symbol>
+</svg>
+<div id="karte"></div>
+<p id="meldung" role="status" hidden></p>
+<noscript>Aquaticy Maps braucht JavaScript.</noscript>
+</body>
+</html>

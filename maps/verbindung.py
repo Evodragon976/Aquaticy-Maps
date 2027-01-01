@@ -6,6 +6,7 @@ Europa und rechnet ohne Anmeldung. Fuer deutsche Zuege legt ``fahrplan`` die Ech
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -25,7 +26,7 @@ ARTEN = {
 }
 ZUEGE = ("fern", "regional", "sbahn")
 #: So viele Halte bekommen hoechstens die Echtzeit der Bahn. Jeder kostet eine Anfrage.
-MAX_ECHTZEIT = 12
+MAX_ECHTZEIT = 24
 
 
 def _zeit(text: Any, zone: str | None) -> datetime | None:
@@ -60,6 +61,12 @@ def _linie(form: dict[str, Any]) -> str:
     return linie.schreiben([punkte[i] for i in bleibt])
 
 
+def _name(fahrt: dict[str, Any]) -> str:
+    """„RB31 (81602)“ wird zu „RB31“: Die Zugnummer in Klammern hilft niemandem."""
+    name = str(fahrt.get("displayName") or fahrt.get("tripShortName") or fahrt.get("routeShortName") or "")
+    return re.sub(r" \(\d+\)$", "", name)[:60]
+
+
 def _teil(bein: dict[str, Any], start: Ort, ziel: Ort) -> dict[str, Any]:
     art = "fuss" if bein["mode"] == "WALK" else ARTEN.get(bein["mode"], "bahn")
     von, nach = _halt(bein["from"], "departure"), _halt(bein["to"], "arrival")
@@ -76,8 +83,7 @@ def _teil(bein: dict[str, Any], start: Ort, ziel: Ort) -> dict[str, Any]:
     for h in (von, nach):
         h["verspaetung"] = _unterschied(h["_zeit"], h["_plan"]) if echt else None
     zwischen = [str(h.get("name") or "")[:120] for h in bein.get("intermediateStops") or []]
-    return teil | {"zug": str(bein.get("displayName") or bein.get("tripShortName")
-                              or bein.get("routeShortName") or "")[:60],
+    return teil | {"zug": _name(bein),
                    "richtung": str(bein.get("headsign") or "")[:160],
                    "betreiber": str(bein.get("agencyName") or "")[:120], "halte": zwischen[:60],
                    "faellt_aus": bool(bein.get("cancelled")), "echtzeit": echt, "quelle": "Transitous"}
@@ -180,7 +186,7 @@ def tafel(halt: dict[str, Any], *, ab: datetime | None = None, zahl: int = 15,
             continue
         echt = bool(s.get("realTime"))
         zuege.append({
-            "zug": str(s.get("displayName") or s.get("routeShortName") or "")[:60],
+            "zug": _name(s),
             "art": ARTEN.get(s.get("mode", ""), "bahn"), "plan": h["plan"], "zeit": h["zeit"],
             "verspaetung": _unterschied(h["_zeit"], h["_plan"]) if echt else None, "gleis": h["gleis"],
             "gleis_neu": False, "halte": [], "echtzeit": echt, "haltestelle": h["name"],

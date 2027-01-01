@@ -174,8 +174,11 @@ def berechnen(orte: Sequence[Ort], art: str, sprache: str = "de", *, vermeiden: 
         else:
             wege[0]["sperrungen"] = gefunden
     if wege[0]["dauer"] > LANGE.get(art, 10 ** 9):
-        hinweise.append("Das ist die reine Zeit unterwegs, ohne Pausen und Schlaf." if de
-                        else "This is pure travel time, without breaks or sleep.")
+        tage = f"{wege[0]['dauer'] / 86400 * 3:.0f}"  # bei 8 Stunden am Tag
+        hinweise.append(f"Das ist die reine Zeit unterwegs, ohne Pausen und Schlaf. Mit 8 Stunden am Tag sind "
+                        f"das etwa {tage} Tage." if de else
+                        f"This is pure travel time, without breaks or sleep. At 8 hours a day, that is about "
+                        f"{tage} days.")
     if art == "auto":
         hinweise.append("Die Zeit gilt ohne Stau. Live-Verkehr kennt Aquaticy Maps nicht." if de
                         else "Times assume no traffic jams. Aquaticy Maps has no live traffic.")

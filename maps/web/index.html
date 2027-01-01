@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Karte, Wege, Navigation, Bahn und Bus. Ohne Konto.">
+<title>Aquaticy Maps</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/farbe.js"></script>
+<link rel="stylesheet" href="/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body data-version="__VERSION__">
+<svg class="vorrat" aria-hidden="true">
+<symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-zurueck" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></symbol>
+<symbol id="i-weg" viewBox="0 0 24 24"><path d="m12 2.8 9.2 9.2-9.2 9.2L2.8 12z"/><path d="M9 15v-3.500a1.5 1.5 0 0 1 1.5-1.500H15m-2.2-2.300L15 10l-2.2 2.3"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><path d="M4 16v-3.500l1.8-4.700A2 2 0 0 1 7.7 6.500h8.600a2 2 0 0 1 1.9 1.300L20 12.500V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4.5 12h15M6 17v1.500M18 17v1.500M7.5 14.500h.01M16.5 14.500h.01"/></symbol>
+<symbol id="i-bahn" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="13.5" rx="3"/><path d="M5.5 11h13M12 3.500V11M9 14h.01M15 14h.01M8.5 17l-2 3.500M15.5 17l2 3.5"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13.5" rx="2.5"/><path d="M5 11.500h14M8 14.500h.01M16 14.500h.01M7.5 17.500V20M16.5 17.500V20"/></symbol>
+<symbol id="i-rad" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.7"/><circle cx="18" cy="16" r="3.7"/><path d="M6 16l3.5-7h5L18 16M9.5 9 13 16H6M8 9h3M14.5 9l-.8-2.500H16"/></symbol>
+<symbol id="i-fuss" viewBox="0 0 24 24"><circle cx="13" cy="4.3" r="1.7"/><path d="M9 20.500l2.3-5-1.8-2.5.8-4.800L7.5 10v3M10.3 8.200l2.7-.4 1.7 3 2.8 1M11.3 15.500l2.7 1.5 1 3.500M9.5 13l3.3-.5"/></symbol>
+<symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21.500s7-6.2 7-11.500a7 7 0 1 0-14 0c0 5.3 7 11.5 7 11.500z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-hier" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-tauschen" viewBox="0 0 24 24"><path d="M7.5 4v15m0 0L4 15.500M7.5 19l3.5-3.500M16.5 20V5m0 0L13 8.500M16.5 5 20 8.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-stern" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.900L3.5 9.700l5.9-.800z"/></symbol>
+<symbol id="i-teilen" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.3 10.9 7-3.700M8.3 13.100l7 3.7"/></symbol>
+<symbol id="i-zahnrad" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h1M10 12h9M5 17h7M16 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+<symbol id="i-haus" viewBox="0 0 24 24"><path d="M4 11.5 12 4.500l8 7M6.5 10v9.500h11V10"/></symbol>
+<symbol id="i-arbeit" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.500h3A1.5 1.5 0 0 1 15 6v2M3.5 13h17"/></symbol>
+<symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a7.8 7.8 0 0 1 0 11"/></symbol>
+<symbol id="i-stumm" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 3 5 20l7-3.500L19 20z"/></symbol>
+<symbol id="i-bau" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol>
+<symbol id="i-halt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 12h9"/></symbol>
+<symbol id="i-weiter" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-laden" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.500h14"/></symbol>
+<symbol id="i-telefon" viewBox="0 0 24 24"><path d="M6 3.500h3l1.5 4.5-2 1.500a12 12 0 0 0 6 6l1.5-2 4.5 1.500v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 5.500a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></symbol>
+<symbol id="i-essen" viewBox="0 0 24 24"><path d="M7 3.500v6a2 2 0 0 0 4 0v-6M9 11.500v9M16.5 20.500V3.500c-2.5 1.5-3 4-3 8h3"/></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M5 9h11v5.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10.500h1.500a2.3 2.3 0 0 1 0 4.600H16M8.5 3.500V6M12.5 3.500V6"/></symbol>
+<symbol id="i-korb" viewBox="0 0 24 24"><path d="M3.5 5h2.300l2 10.500h9.700l2-7.500H6.5"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/></symbol>
+<symbol id="i-tanken" viewBox="0 0 24 24"><path d="M5 20V5.500A1.5 1.5 0 0 1 6.5 4h5A1.5 1.5 0 0 1 13 5.500V20M4 20h10M5 10.500h8M13 12h2a1.5 1.5 0 0 1 1.5 1.500v2.500a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+<symbol id="i-blitz" viewBox="0 0 24 24"><path d="M13 3 5.5 13.500h5L10 21l8-11h-5.300z"/></symbol>
+<symbol id="i-parken" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 16.500v-9h3a2.7 2.7 0 0 1 0 5.400h-3"/></symbol>
+<symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M9.5 4h5v5.500H20v5h-5.500V20h-5v-5.500H4v-5h5.500z"/></symbol>
+<symbol id="i-geld" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="2"/><circle cx="12" cy="12" r="2.3"/></symbol>
+<symbol id="i-bett" viewBox="0 0 24 24"><path d="M3.5 19V6M3.5 15.500h17V19M20.5 15.500V13a2.5 2.5 0 0 0-2.5-2.500h-7v5"/><circle cx="7" cy="12" r="1.6"/></symbol>
+<symbol id="i-p-gerade" viewBox="0 0 24 24"><path d="M12 20V4.500m0 0L6.5 10M12 4.5 17.5 10"/></symbol>
+<symbol id="i-p-links" viewBox="0 0 24 24"><path d="M18 20v-8a3 3 0 0 0-3-3H5m0 0 4.5-4.500M5 9l4.5 4.5"/></symbol>
+<symbol id="i-p-leicht_links" viewBox="0 0 24 24"><path d="M15 20v-6.500L6.5 5m0 0v6.500M6.5 5H13"/></symbol>
+<symbol id="i-p-scharf_links" viewBox="0 0 24 24"><path d="M17 20V5L7 15m0 0V8.500M7 15h6.5"/></symbol>
+<symbol id="i-p-wenden" viewBox="0 0 24 24"><path d="M17 20V9a5 5 0 0 0-10 0v8m0 0-3.5-3.500M7 17l3.5-3.5"/></symbol>
+<symbol id="i-p-kreisel" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5"/><path d="M12 21v-6.500M15.5 13l4 2.500m0 0-.5-4m.5 4-4 .5"/></symbol>
+<symbol id="i-p-ziel" viewBox="0 0 24 24"><path d="M6 21V4h11l-2 3.7 2 3.800H6"/></symbol>
+</svg>
+<div id="karte"></div>
+<main id="tafel" class="tafel">
+  <button type="button" id="griff" class="griff"></button>
+  <div id="inhalt"></div>
+</main>
+<section id="anweisung" class="anweisung" aria-live="polite" hidden></section>
+<div id="knoepfe" class="knoepfe"></div>
+<p id="meldung" role="status" hidden></p>
+<noscript>Aquaticy Maps braucht JavaScript.</noscript>
+</body>
+</html>
