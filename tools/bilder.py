@@ -1,4 +1,4 @@
-"""Macht Bildschirmfotos der echten Website: ``python tools/bilder.py ORDNER [ADRESSE]``. Braucht Netz und Playwright."""
+"""Bildschirmfotos der echten Website: ``python tools/bilder.py ORDNER [ADRESSE]``. Braucht Netz und Playwright."""
 
 from __future__ import annotations
 
@@ -31,8 +31,8 @@ def main() -> int:
                 seite = kontext.new_page()
                 seite.on("pageerror", lambda e, n=name: fehler.append(f"{n}: {e}"))
                 seite.goto(adresse + hash_)
-                seite.wait_for_function("window.aquaticyMaps && aquaticyMaps.karte.loaded()", timeout=60_000)
-                seite.wait_for_timeout(5000)
+                seite.wait_for_function("!window.aquaticyMaps || aquaticyMaps.karte.loaded()", timeout=90_000)
+                seite.wait_for_timeout(9000)
                 seite.screenshot(path=ordner / f"{name}-{geraet}.jpg", type="jpeg", quality=80)
                 seite.close()
         browser.close()
