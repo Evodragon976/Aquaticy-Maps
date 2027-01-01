@@ -1,4 +1,4 @@
-# Aquaticy Maps 1.0.0
+# Aquaticy Maps 1.0.1
 
 Karte, Wege, Navigation, Bahn und Bus. Ohne Konto, ohne Werbung, ohne API-Schlüssel. Läuft im Browser auf
 Handy, Tablet und Rechner und lässt sich wie eine App installieren.

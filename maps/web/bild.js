@@ -11,6 +11,17 @@ const TIEF = "#374760", HELL = "#a4c6e8";
 export const VERKEHR = { fern: "#374760", regional: "#4a628a", sbahn: "#56719c", ubahn: "#3f5f8f", tram: "#a8412f",
   bus: "#75508f", fernbus: "#75508f", faehre: "#4a628a", flug: "#54647c", seilbahn: "#7c4a00", bahn: "#374760" };
 
+/** Die Kacheln nennen Orte englisch („Munich“). Auf Deutsch steht da der deutsche Name. */
+function namen(k) {
+  const feld = t("name:de", "name:en");
+  for (const s of k.getStyle().layers) {
+    if (s.type === "symbol" && JSON.stringify(s.layout?.["text-field"] || "").includes("name")) {
+      k.setLayoutProperty(s.id, "text-field",
+        ["coalesce", ["get", feld], ["get", feld.replace(":", "_")], ["get", "name:latin"], ["get", "name"]]);
+    }
+  }
+}
+
 export const dunkel = () => document.documentElement.dataset.farbe === "schwarz";
 
 export function karte(ziel, { still = false, mitte = [10.4, 51.2], zoom = 5.3 } = {}) {
@@ -33,7 +44,7 @@ export function karte(ziel, { still = false, mitte = [10.4, 51.2], zoom = 5.3 } 
     if (!k.hasImage(e.id)) k.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) });
   });
   const stand = { wege: LEER, marken: [], waehlen: null };
-  k.on("style.load", () => { schichten(k); k.getSource("wege").setData(stand.wege); });
+  k.on("style.load", () => { namen(k); schichten(k); k.getSource("wege").setData(stand.wege); });
 
   const fertig = () => Boolean(k.getSource("wege"));
   function wegeSetzen(features) {

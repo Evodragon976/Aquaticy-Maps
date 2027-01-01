@@ -42,7 +42,7 @@ a { color: var(--blau-text); }
 .tafel { position: absolute; top: 14px; left: 14px; z-index: 5; width: 404px; max-height: calc(100dvh - 28px);
   overflow-y: auto; background: var(--flaeche); border-radius: 22px; box-shadow: var(--schatten); padding: 14px;
   scrollbar-width: thin; }
-#inhalt { display: grid; gap: 12px; }
+#inhalt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .griff { display: none; }
 .suchzeile, .kopf { display: flex; align-items: center; gap: 8px; }
 .suchzeile img { flex: none; }
@@ -97,7 +97,7 @@ input:focus, select:focus { outline: 0; border-color: var(--ring); box-shadow: 0
 @media (prefers-reduced-motion: reduce) { .kreis { animation-duration: 3s; } * { transition: none !important; } }
 
 /* Weg planen */
-.arten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.arten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .arten button { display: grid; justify-items: center; gap: 2px; padding: 8px 2px; border-radius: 14px; font-size: .8rem;
   font-weight: 600; color: var(--leise); }
 .arten button:hover { background: var(--mulde); }
@@ -113,7 +113,7 @@ input:focus, select:focus { outline: 0; border-color: var(--ring); box-shadow: 0
 .wahl { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 .wahl select { width: auto; flex: 0 0 auto; padding-right: 8px; }
 .wahl input { flex: 1; width: auto; min-width: 0; }
-#ergebnis { display: grid; gap: 12px; }
+#ergebnis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 #ergebnis:empty { display: none; }
 .wege { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); gap: 8px; overflow-x: auto; }
 .karte { display: grid; gap: 1px; padding: 11px 13px; border-radius: 18px; background: var(--mulde); align-content: start; }
@@ -128,10 +128,10 @@ input:focus, select:focus { outline: 0; border-color: var(--ring); box-shadow: 0
 .zug { display: inline-block; padding: 1px 8px; border-radius: 7px; background: var(--zug); color: #fff; font-weight: 650;
   font-size: .84rem; white-space: nowrap; }
 .spaet { color: var(--rot); font-weight: 650; }
-.puenktlich { color: var(--gut); font-weight: 600; }
+.puenktlich { color: var(--gut); font-weight: 600; white-space: nowrap; }
 .gleis { padding: 1px 7px; border-radius: 7px; border: 1px solid var(--linie); white-space: nowrap; font-size: .82rem; }
 .gleis.neu { border-color: var(--rot); color: var(--rot); font-weight: 650; }
-.abfahrt { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 2px;
+.abfahrt { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 2px;
   border-bottom: 1px solid var(--linie); }
 .abfahrt .zeit b { display: block; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .abfahrt .ziel { display: grid; gap: 2px; justify-items: start; }

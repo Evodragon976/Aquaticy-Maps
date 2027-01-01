@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aquaticy-maps"
-version = "1.0.0"
+version = "1.0.1"
 description = "Karte, Wege, Navigation, Bahn und Bus – ohne Konto und ohne API-Schlüssel"
 readme = "README.md"
 requires-python = ">=3.11"

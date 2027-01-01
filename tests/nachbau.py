@@ -207,5 +207,8 @@ def netz_km(a: dict[str, float], b: dict[str, float]) -> float:
 
 
 #: Ein kleiner Stil statt der echten Karte: Tests brauchen kein Netz.
-STIL = {"version": 8, "sources": {}, "layers": [{"id": "grund", "type": "background",
-                                                "paint": {"background-color": "#dfe7ee"}}]}
+STIL = {"version": 8, "glyphs": "https://tiles.openfreemap.org/schrift/{fontstack}/{range}.pbf",
+        "sources": {"namen": {"type": "geojson", "data": {"type": "FeatureCollection", "features": []}}},
+        "layers": [{"id": "grund", "type": "background", "paint": {"background-color": "#dfe7ee"}},
+                   {"id": "orte", "type": "symbol", "source": "namen",
+                    "layout": {"text-field": ["coalesce", ["get", "name_en"], ["get", "name"]]}}]}

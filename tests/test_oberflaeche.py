@@ -157,3 +157,23 @@ def test_errors_are_shown_and_not_swallowed(neu: Any, dienste: Dienste):
     # Der Browser meldet die Antwort 502 selbst in der Konsole. Genau diese eine ist hier gewollt.
     s.get_by_role("alert").wait_for()
     assert "antwortet gerade nicht" in s.get_by_role("alert").inner_text()
+
+
+def test_several_ways_never_make_the_panel_wider_than_the_screen(neu: Any):
+    for breite in (390, 1100):
+        s = neu("#von=Berlin&nach=München&art=auto", viewport={"width": breite, "height": 780})
+        s.locator(".wege .karte").first.wait_for()
+        # Drei Wege passen nicht nebeneinander: Dann rollt nur diese Reihe, nicht der Kasten.
+        s.evaluate("document.querySelector('.wege').append(...[1, 2, 3, 4].map(() => "
+                   "document.querySelector('.wege .karte').cloneNode(true)))")
+        mass = s.evaluate("(() => { const f = document.querySelector('.tafel'), w = document.querySelector('.wege');"
+                          " return [f.scrollWidth - f.clientWidth, w.scrollWidth - w.clientWidth]; })()")
+        assert mass[0] <= 0 < mass[1]
+
+
+def test_places_on_the_map_have_german_names(neu: Any):
+    for sprache, feld in (("de-DE", "name:de"), ("en-GB", "name:en")):
+        s = neu(locale=sprache)
+        karte_bereit(s)
+        text = s.evaluate("JSON.stringify(aquaticyMaps.karte.getLayoutProperty('orte', 'text-field'))")
+        assert feld in text
