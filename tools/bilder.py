@@ -26,7 +26,7 @@ def main() -> int:
         browser = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         for geraet, breite, hoehe, farbe in (("hell", 1200, 760, "light"), ("handy", 390, 780, "dark")):
             kontext = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE",
-                                          timezone_id="Europe/Berlin", color_scheme=farbe)  # type: ignore[arg-type]
+                                          timezone_id="Europe/Berlin", bypass_csp=True, color_scheme=farbe)  # type: ignore[arg-type]
             for name, hash_ in ANSICHTEN.items():
                 seite = kontext.new_page()
                 seite.on("pageerror", lambda e, n=name: fehler.append(f"{n}: {e}"))
